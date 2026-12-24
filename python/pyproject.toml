@@ -1,0 +1,26 @@
+[build-system]
+build-backend = 'mesonpy'
+requires = [
+	'build',
+	'meson-python==0.15.0',
+	'ninja==1.11.1.1',
+]
+
+[project]
+name = 'okafufu_sdk'
+dynamic = ['version']
+requires-python = '>=3.11'
+dependencies = [
+	"httpx==0.26.0",
+	"msgspec==0.19.0",
+]
+
+[project.optional-dependencies]
+test = [
+	"pytest==7.4.3",
+	"pytest-cov==4.1.0",
+	"pytest-xdist[psutil]==3.5.0", # Maybe.
+	"pytest-randomly==3.15.0",     # Maybe.
+	"pytest-asyncio==0.23.6",      # Maybe.
+	"mypy==1.9.0",
+]
